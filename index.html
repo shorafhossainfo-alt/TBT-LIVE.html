@@ -323,6 +323,92 @@ function getCleanFilename(rec){
   return 'TaskInstruction_'+safe+'.pdf';
 }
 
+/* Vector/Canvas Blue LSR Icons matching the 10 Life Saving Rules[span_0](start_span)[span_0](end_span) */
+function drawLSRBadge(ctx, cx, cy, radius, idx){
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI*2);
+  ctx.fillStyle='#0a58e8';
+  ctx.fill();
+  ctx.lineWidth=Math.max(1.5, radius*0.08);
+  ctx.strokeStyle='#073da3';
+  ctx.stroke();
+
+  ctx.strokeStyle='#ffffff';
+  ctx.fillStyle='#ffffff';
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  var s=radius/24;
+
+  if(idx===0){ // Work Authorization: clipboard with checkmarks
+    ctx.lineWidth=2.3*s;
+    ctx.strokeRect(-8*s,-9*s,16*s,20*s);
+    ctx.fillRect(-4*s,-12*s,8*s,4*s);
+    for(var k=0;k<3;k++){
+      var py=(-4+k*5.5)*s;
+      ctx.beginPath(); ctx.moveTo(-5*s,py); ctx.lineTo(-2*s,py+2.5*s); ctx.lineTo(5*s,py-3*s); ctx.stroke();
+    }
+  } else if(idx===1){ // Ignition Sources: flame
+    ctx.beginPath();
+    ctx.moveTo(0,-13*s);
+    ctx.bezierCurveTo(8*s,-5*s,11*s,4*s,6*s,11*s);
+    ctx.bezierCurveTo(4*s,7*s,2*s,6*s,1*s,4*s);
+    ctx.bezierCurveTo(0,8*s,-3*s,11*s,-7*s,10*s);
+    ctx.bezierCurveTo(-11*s,3*s,-8*s,-6*s,0,-13*s);
+    ctx.fill();
+  } else if(idx===2){ // Energy Isolation: lightning bolt + lock
+    ctx.beginPath();
+    ctx.moveTo(-3*s,-12*s); ctx.lineTo(5*s,-12*s); ctx.lineTo(0,-2*s); ctx.lineTo(6*s,-2*s);
+    ctx.lineTo(-5*s,13*s); ctx.lineTo(-1*s,2*s); ctx.lineTo(-7*s,2*s); ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle='#0a58e8'; ctx.lineWidth=2*s;
+    ctx.fillStyle='#ffffff';
+    ctx.fillRect(4*s,3*s,8*s,8*s);
+    ctx.beginPath(); ctx.arc(8*s,3*s,2.8*s,Math.PI,0); ctx.stroke();
+  } else if(idx===3){ // Gas Test: detector / meter ring
+    ctx.lineWidth=2.5*s;
+    ctx.beginPath(); ctx.arc(0,0,10*s,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,4*s,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,-13*s); ctx.lineTo(0,-10*s); ctx.moveTo(0,10*s); ctx.lineTo(0,13*s); ctx.stroke();
+  } else if(idx===4){ // Confined Space Entry: person entering manhole/chamber
+    ctx.lineWidth=2.3*s;
+    ctx.beginPath(); ctx.moveTo(-14*s,1*s); ctx.lineTo(-4*s,1*s); ctx.lineTo(-4*s,12*s); ctx.moveTo(4*s,12*s); ctx.lineTo(4*s,1*s); ctx.lineTo(14*s,1*s); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,-6*s,3.2*s,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0,-2*s); ctx.lineTo(0,7*s); ctx.moveTo(-5*s,2*s); ctx.lineTo(5*s,2*s); ctx.stroke();
+  } else if(idx===5){ // System Override: gear / wrench
+    ctx.lineWidth=2.4*s;
+    ctx.beginPath(); ctx.arc(0,0,6.5*s,0,Math.PI*2); ctx.stroke();
+    for(var a=0;a<6;a++){
+      var ang=a*Math.PI/3;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang)*7*s,Math.sin(ang)*7*s);
+      ctx.lineTo(Math.cos(ang)*11.5*s,Math.sin(ang)*11.5*s);
+      ctx.stroke();
+    }
+  } else if(idx===6){ // Working at Height: harness worker on ledge
+    ctx.lineWidth=2.2*s;
+    ctx.beginPath(); ctx.arc(-2*s,-7*s,3*s,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-2*s,-3*s); ctx.lineTo(-2*s,6*s); ctx.lineTo(-6*s,12*s); ctx.moveTo(-2*s,6*s); ctx.lineTo(2*s,12*s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-13*s,12*s); ctx.lineTo(4*s,12*s); ctx.lineTo(4*s,4*s); ctx.moveTo(-2*s,-1*s); ctx.lineTo(12*s,-11*s); ctx.stroke();
+  } else if(idx===7){ // Safe Lifting: crane & suspended load
+    ctx.lineWidth=2*s;
+    ctx.beginPath(); ctx.moveTo(-10*s,10*s); ctx.lineTo(-10*s,-11*s); ctx.lineTo(8*s,-2*s); ctx.moveTo(8*s,-2*s); ctx.lineTo(8*s,3*s); ctx.stroke();
+    ctx.strokeRect(3*s,3*s,10*s,8*s);
+    ctx.beginPath(); ctx.moveTo(-13*s,12*s); ctx.lineTo(13*s,12*s); ctx.stroke();
+  } else if(idx===8){ // Driving: seatbelt / steering
+    ctx.lineWidth=2.4*s;
+    ctx.beginPath(); ctx.arc(0,0,10.5*s,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-7*s,-7*s); ctx.lineTo(7*s,7*s); ctx.moveTo(-7*s,7*s); ctx.lineTo(7*s,-7*s); ctx.stroke();
+  } else { // Working Around Mobile Equipment: truck + worker
+    ctx.lineWidth=2*s;
+    ctx.strokeRect(-11*s,-2*s,14*s,8*s);
+    ctx.strokeRect(3*s,1*s,7*s,5*s);
+    ctx.beginPath(); ctx.arc(-6*s,8*s,3*s,0,Math.PI*2); ctx.arc(7*s,8*s,3*s,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(8*s,-8*s,2.5*s,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+}
+
 function renderTIFToA4Canvas(rec){
   var r=getTargetRecord(rec);
   var d=r.d||{t:[],c:[],l:[],g:{},jd:''};
@@ -335,41 +421,41 @@ function renderTIFToA4Canvas(rec){
   ctx.fillStyle='#ffffff';
   ctx.fillRect(0,0,W,H);
 
-  var m=32, cw=W-m*2, y=22;
+  var m=24, cw=W-m*2, y=14;
   ctx.fillStyle='#000';
-  ctx.font='12px Arial,sans-serif';
+  ctx.font='bold 14px Arial,sans-serif';
   ctx.textAlign='center';
-  ctx.fillText('NORTH FIELD PROJECT / ONSHORE LNG FACILITIES', W/2, y+12);
+  ctx.fillText('NORTH FIELD PROJECT / ONSHORE LNG FACILITIES', W/2, y+13);
   y+=22;
 
   ctx.textAlign='left';
-  ctx.font='italic 900 32px Arial,sans-serif';
+  ctx.font='italic 900 38px Arial,sans-serif';
   ctx.fillStyle='#0a2a5e';
-  ctx.fillText('CTJV', m, y+26);
-  ctx.font='13px Arial,sans-serif';
+  ctx.fillText('CTJV', m, y+30);
+  ctx.font='bold 15px Arial,sans-serif';
   ctx.fillStyle='#0961e7';
-  ctx.fillText('ReachOut', m, y+42);
+  ctx.fillText('ReachOut', m, y+48);
 
   ctx.textAlign='center';
-  ctx.font='bold 30px Arial,sans-serif';
+  ctx.font='bold 36px Arial,sans-serif';
   ctx.fillStyle='#0a2a5e';
-  ctx.fillText('TASK INSTRUCTION FORM', W/2, y+28);
-  ctx.font='bold 13px Arial,sans-serif';
+  ctx.fillText('TASK INSTRUCTION FORM', W/2, y+32);
+  ctx.font='bold 16px Arial,sans-serif';
   ctx.fillStyle='#000';
-  ctx.fillText('JOC # 800 8808 / 4474 5888', W/2, y+48);
+  ctx.fillText('JOC # 800 8808 / 4474 5888', W/2, y+54);
 
   ctx.textAlign='right';
-  ctx.font='bold 13px Arial,sans-serif';
-  ctx.fillText('S.C. + J.N.E', W-m, y+20);
+  ctx.font='bold 16px Arial,sans-serif';
+  ctx.fillText('S.C. + J.N.E', W-m, y+24);
   ctx.textAlign='left';
-  y+=62;
+  y+=68;
 
   function box(x,top,w,h,label,val,bg){
     if(bg){ ctx.fillStyle=bg; ctx.fillRect(x,top,w,h); }
-    ctx.strokeStyle='#000'; ctx.lineWidth=1.2; ctx.strokeRect(x,top,w,h);
-    ctx.fillStyle='#000'; ctx.font='12px Arial,sans-serif';
+    ctx.strokeStyle='#000'; ctx.lineWidth=1.4; ctx.strokeRect(x,top,w,h);
+    ctx.fillStyle='#000'; ctx.font='bold 14px Arial,sans-serif';
     var str=label?(label+' '+(val||'')):(val||'');
-    ctx.fillText(fit(str,w-8), x+4, top+Math.min(h-6,17));
+    ctx.fillText(fit(str,w-10), x+6, top+Math.min(h-8,21));
   }
   function fit(s,maxW){
     s=String(s||'');
@@ -378,109 +464,120 @@ function renderTIFToA4Canvas(rec){
     return s+'…';
   }
   function drawCheck(x,top,checked,label){
-    ctx.strokeStyle='#000'; ctx.lineWidth=1.2; ctx.strokeRect(x,top,12,12);
+    ctx.strokeStyle='#000'; ctx.lineWidth=1.4; ctx.strokeRect(x,top,15,15);
     if(checked){
-      ctx.beginPath(); ctx.moveTo(x+2,top+6); ctx.lineTo(x+5,top+10); ctx.lineTo(x+10,top+2);
-      ctx.strokeStyle='#0a2a5e'; ctx.lineWidth=2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x+2.5,top+8); ctx.lineTo(x+6.5,top+12.5); ctx.lineTo(x+13,top+2.5);
+      ctx.strokeStyle='#0a2a5e'; ctx.lineWidth=2.4; ctx.stroke();
     }
-    ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
-    ctx.fillText(label, x+16, top+10.5);
+    if(label){
+      ctx.fillStyle='#000'; ctx.font='bold 13px Arial,sans-serif';
+      ctx.fillText(label, x+20, top+13);
+    }
   }
 
   var q=cw/4;
-  box(m,y,q,26,'Task Supervisor:',t[0],'#f2f2f2');
-  box(m+q,y,q,26,'',t[1],'#fff');
-  box(m+q*2,y,q,26,'Date & Time:',t[2],'#f2f2f2');
-  box(m+q*3,y,q,26,'',t[3],'#fff');
-  y+=26;
-  box(m,y,q,26,'Location:',t[4],'#f2f2f2');
-  box(m+q,y,q,26,'',t[5],'#fff');
-  box(m+q*2,y,q,26,'Subcontractor:',t[6],'#f2f2f2');
-  box(m+q*3,y,q,26,'',t[7],'#fff');
-  y+=26;
-  box(m,y,q,26,'PTW #:',t[8],'#f2f2f2');
-  box(m+q,y,q,26,'',t[9],'#fff');
-  box(m+q*2,y,q,26,'JSA #:',t[10],'#f2f2f2');
-  box(m+q*3,y,q,26,'',t[11],'#fff');
-  y+=36;
+  box(m,y,q,31,'Task Supervisor:',t[0],'#f2f2f2');
+  box(m+q,y,q,31,'',t[1],'#fff');
+  box(m+q*2,y,q,31,'Date & Time:',t[2],'#f2f2f2');
+  box(m+q*3,y,q,31,'',t[3],'#fff');
+  y+=31;
+  box(m,y,q,31,'Location:',t[4],'#f2f2f2');
+  box(m+q,y,q,31,'',t[5],'#fff');
+  box(m+q*2,y,q,31,'Subcontractor:',t[6],'#f2f2f2');
+  box(m+q*3,y,q,31,'',t[7],'#fff');
+  y+=31;
+  box(m,y,q,31,'PTW #:',t[8],'#f2f2f2');
+  box(m+q,y,q,31,'',t[9],'#fff');
+  box(m+q*2,y,q,31,'JSA #:',t[10],'#f2f2f2');
+  box(m+q*3,y,q,31,'',t[11],'#fff');
+  y+=40;
 
-  ctx.font='bold 13px Arial,sans-serif'; ctx.fillStyle='#0a2a5e';
+  ctx.font='bold 15px Arial,sans-serif'; ctx.fillStyle='#0a2a5e';
   ctx.fillText('1. JOB COVERED BY TASK INSTRUCTION', m, y); y+=6;
-  ctx.strokeRect(m,y,cw,42);
-  ctx.fillStyle='#000'; ctx.font='12px Arial,sans-serif';
+  ctx.strokeStyle='#000'; ctx.lineWidth=1.4; ctx.strokeRect(m,y,cw,54);
+  ctx.fillStyle='#000'; ctx.font='14px Arial,sans-serif';
   var jdLines=String(d.jd||'').split('\n').slice(0,2);
-  ctx.fillText(fit(jdLines[0]||'',cw-10), m+6, y+17);
-  if(jdLines[1]) ctx.fillText(fit(jdLines[1],cw-10), m+6, y+34);
-  y+=48;
+  ctx.fillText(fit(jdLines[0]||'',cw-14), m+8, y+21);
+  if(jdLines[1]) ctx.fillText(fit(jdLines[1],cw-14), m+8, y+43);
+  y+=58;
 
   var qs=[
-    {no:'1.1',q:'JSA steps covering task today',ans:'From: '+(t[12]||'')+'  To: '+(t[13]||''),cIdx:-1,rIdx:-1},
-    {no:'1.2',q:'Any parts not covered by JSA?',ans:'',cIdx:0,rIdx:14},
+    {no:'1.1',q:'Which steps of the JSA cover the task today?',ans:'From: '+(t[12]||'')+'  To: '+(t[13]||''),cIdx:-1,rIdx:-1},
+    {no:'1.2',q:'Any parts of the task not covered by the JSA?',ans:'',cIdx:0,rIdx:14},
     {no:'1.3',q:'Other activities affecting work?',ans:'',cIdx:2,rIdx:15},
-    {no:'1.4',q:'PPE available & good condition?',ans:'',cIdx:4,rIdx:16},
+    {no:'1.4',q:'PPE required & in good condition?',ans:'',cIdx:4,rIdx:16},
     {no:'1.5',q:'JSA Section 3 (LMRA) updated?',ans:'',cIdx:6,rIdx:17},
     {no:'1.6',q:'PTW Coordinator/Issuer informed?',ans:'',cIdx:8,rIdx:18},
     {no:'1.7',q:'QUALITY Risk Areas',ans:'Preservation, Cleanliness, Tightness, Interface, Competency, Ask, Speak up',cIdx:-1,rIdx:-1},
     {no:'1.8',q:'REACH OUT Moment',ans:t[19]||'',cIdx:-1,rIdx:-1}
   ];
-  var qCols=[54, 480, cw-534];
-  ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,24);
-  ctx.fillStyle='#fff'; ctx.font='bold 12px Arial,sans-serif';
-  ctx.fillText('No',m+6,y+16); ctx.fillText('Question',m+60,y+16); ctx.fillText('Answer',m+540,y+16);
-  ctx.strokeRect(m,y,cw,24); y+=24;
+  var qCols=[58, 495, cw-553];
+  ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,29);
+  ctx.fillStyle='#fff'; ctx.font='bold 14px Arial,sans-serif';
+  ctx.fillText('No',m+10,y+20); ctx.fillText('Question',m+68,y+20); ctx.fillText('Answer',m+563,y+20);
+  ctx.strokeRect(m,y,cw,29); y+=29;
   for(var i=0;i<qs.length;i++){
-    var rh=24, item=qs[i];
+    var rh=31, item=qs[i];
     ctx.strokeRect(m,y,qCols[0],rh); ctx.strokeRect(m+qCols[0],y,qCols[1],rh); ctx.strokeRect(m+qCols[0]+qCols[1],y,qCols[2],rh);
-    ctx.fillStyle='#000'; ctx.font='11.5px Arial,sans-serif';
-    ctx.fillText(item.no,m+8,y+16);
-    ctx.fillText(fit(item.q,qCols[1]-10),m+qCols[0]+6,y+16);
-    var ax=m+qCols[0]+qCols[1]+6;
+    ctx.fillStyle='#000'; ctx.font='bold 13.5px Arial,sans-serif';
+    ctx.fillText(item.no,m+10,y+20);
+    ctx.fillText(fit(item.q,qCols[1]-12),m+qCols[0]+8,y+20);
+    var ax=m+qCols[0]+qCols[1]+8;
     if(item.cIdx>=0){
-      drawCheck(ax,y+6,!!cArr[item.cIdx],'Yes');
-      drawCheck(ax+52,y+6,!!cArr[item.cIdx+1],'No');
-      ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
-      ctx.fillText(fit('Remarks: '+(t[item.rIdx]||''),qCols[2]-118), ax+104, y+16);
+      drawCheck(ax,y+8,!!cArr[item.cIdx],'Yes');
+      drawCheck(ax+62,y+8,!!cArr[item.cIdx+1],'No');
+      ctx.fillStyle='#000'; ctx.font='13px Arial,sans-serif';
+      ctx.fillText(fit('Remarks: '+(t[item.rIdx]||''),qCols[2]-132), ax+122, y+20);
     } else {
-      ctx.fillText(fit(item.ans,qCols[2]-10),ax,y+16);
+      ctx.fillText(fit(item.ans,qCols[2]-14),ax,y+20);
     }
     y+=rh;
   }
 
-  // LSR strip
-  ctx.fillStyle='#d9d9d9'; ctx.fillRect(m,y,cw,22); ctx.strokeRect(m,y,cw,22);
-  ctx.fillStyle='#000'; ctx.font='bold 11.5px Arial,sans-serif'; ctx.textAlign='center';
-  ctx.fillText('Life Saving Rules', W/2, y+15); ctx.textAlign='left'; y+=22;
+  // LSR strip with blue circular icons[span_1](start_span)[span_1](end_span)
+  ctx.fillStyle='#d9d9d9'; ctx.fillRect(m,y,cw,26); ctx.strokeRect(m,y,cw,26);
+  ctx.fillStyle='#000'; ctx.font='bold 14px Arial,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Life Saving Rules - Select Life Saving that apply to the work activity or task', W/2, y+18); ctx.textAlign='left'; y+=26;
   var lw=cw/10;
   for(var i=0;i<10;i++){
     var lx=m+i*lw;
     ctx.fillStyle=lArr[i]?'#fff3b0':'#fff';
-    ctx.fillRect(lx,y,lw,34); ctx.strokeRect(lx,y,lw,34);
-    ctx.fillStyle='#000'; ctx.font='bold 10px Arial,sans-serif';
-    ctx.fillText(fit((lArr[i]?'✓ ':'')+lsrLabels[i][1],lw-4), lx+3, y+21);
+    ctx.fillRect(lx,y,lw,78); ctx.strokeRect(lx,y,lw,78);
+    drawLSRBadge(ctx, lx+lw/2, y+26, 18, i);
+    ctx.fillStyle='#000'; ctx.font='bold 11.5px Arial,sans-serif'; ctx.textAlign='center';
+    var lbl=(lArr[i]?'✓ ':'')+lsrLabels[i][1];
+    ctx.fillText(fit(lbl,lw-6), lx+lw/2, y+61);
+    ctx.textAlign='left';
   }
-  y+=40;
+  y+=84;
+
+  // Blue communication bar
+  ctx.fillStyle='#1a4fa0'; ctx.fillRect(m,y,cw,25); ctx.strokeRect(m,y,cw,25);
+  ctx.fillStyle='#fff'; ctx.font='bold 13px Arial,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Hazards & Mitigations for this task must be extracted from the approved JSA and communicated to ALL team members', W/2, y+17);
+  ctx.textAlign='left'; y+=25;
 
   // Team table
-  ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,24);
-  ctx.fillStyle='#fff'; ctx.font='bold 12px Arial,sans-serif';
-  ctx.fillText('2. TEAM MEMBERS (CI / NS-NIE)', m+8, y+16); y+=24;
+  ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,30);
+  ctx.fillStyle='#fff'; ctx.font='bold 15px Arial,sans-serif';
+  ctx.fillText('2. TEAM MEMBERS (CI: Chronic illness, NS/NIE: New at Site)', m+10, y+20); y+=30;
 
-  var tCols=[40,245,76,122,42,58,64];
+  var tCols=[42,248,80,122,42,58,64];
   var tHeaders=['SN','NAME','BADGE','SIGN','CI','NS/NIE','BUDDY'];
   var sideW=cw/2;
   for(var s=0;s<2;s++){
     var sx=m+s*sideW, tx=sx;
-    ctx.fillStyle='#0a2a5e'; ctx.fillRect(sx,y,sideW,22);
-    ctx.fillStyle='#fff'; ctx.font='bold 10.5px Arial,sans-serif';
-    for(var k=0;k<7;k++){ ctx.strokeRect(tx,y,tCols[k],22); ctx.fillText(tHeaders[k],tx+3,y+15); tx+=tCols[k]; }
+    ctx.fillStyle='#0a2a5e'; ctx.fillRect(sx,y,sideW,27);
+    ctx.fillStyle='#fff'; ctx.font='bold 12px Arial,sans-serif';
+    for(var k=0;k<7;k++){ ctx.strokeRect(tx,y,tCols[k],27); ctx.fillText(tHeaders[k],tx+4,y+18); tx+=tCols[k]; }
   }
-  y+=22;
+  y+=27;
 
   var sigPromises=[];
   var tInputIdx=20;
   var cInputIdx=10;
   for(var rRow=0;rRow<7;rRow++){
-    var rh=44;
+    var rh=62;
     for(var s=0;s<2;s++){
       var n=(s==0?rRow+1:rRow+8);
       var sx=m+s*sideW, tx=sx;
@@ -492,21 +589,21 @@ function renderTIFToA4Canvas(rec){
       var cells=[String(n), nameVal, badgeVal, '', '', '', buddyVal];
       for(var k=0;k<7;k++){
         ctx.strokeRect(tx,y,tCols[k],rh);
-        ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
+        ctx.fillStyle='#000'; ctx.font='bold 13.5px Arial,sans-serif';
         if(k===3 && g['box'+n]){
           (function(src,bx,by,bw,bh){
             sigPromises.push(new Promise(function(res){
               var im=new Image();
-              im.onload=function(){ ctx.drawImage(im,bx+3,by+3,bw-6,bh-6); res(); };
+              im.onload=function(){ ctx.drawImage(im,bx+4,by+4,bw-8,bh-8); res(); };
               im.onerror=res; im.src=src;
             }));
           })(g['box'+n],tx,y,tCols[k],rh);
         } else if(k===4){
-          drawCheck(tx+Math.floor((tCols[k]-12)/2), y+16, ciChecked, '');
+          drawCheck(tx+Math.floor((tCols[k]-15)/2), y+23, ciChecked, '');
         } else if(k===5){
-          drawCheck(tx+Math.floor((tCols[k]-12)/2), y+16, nsChecked, '');
+          drawCheck(tx+Math.floor((tCols[k]-15)/2), y+23, nsChecked, '');
         } else if(k!==3){
-          ctx.fillText(fit(cells[k],tCols[k]-6),tx+3,y+26);
+          ctx.fillText(fit(cells[k],tCols[k]-8),tx+5,y+36);
         }
         tx+=tCols[k];
       }
@@ -517,47 +614,57 @@ function renderTIFToA4Canvas(rec){
   var footerIdx=tInputIdx+14*3;
   var footerChk=cInputIdx+14*2;
   y+=8;
-  box(m,y,cw/2,26,'Total workers:',t[footerIdx]||'','#fff');
-  box(m+cw/2,y,cw/2,26,'Muster Point:',t[footerIdx+1]||'','#fff');
-  y+=34;
+  box(m,y,cw/2,34,'Total workers:',t[footerIdx]||'','#fff');
+  box(m+cw/2,y,cw/2,34,'Muster Point:',t[footerIdx+1]||'','#fff');
+  y+=40;
+
+  ctx.fillStyle='#1a4fa0'; ctx.fillRect(m,y,cw,25); ctx.strokeRect(m,y,cw,25);
+  ctx.fillStyle='#fff'; ctx.font='bold 13px Arial,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('All team members who signed this TI are fully aware of Hazards & Mitigations for this task', W/2, y+17);
+  ctx.textAlign='left'; y+=25;
 
   // Review section
-  ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,24);
-  ctx.fillStyle='#fff'; ctx.font='bold 12px Arial,sans-serif';
-  ctx.fillText('3. END OF SHIFT REVIEW', m+8, y+16); y+=24;
+  ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,30);
+  ctx.fillStyle='#fff'; ctx.font='bold 15px Arial,sans-serif';
+  ctx.fillText('3. END OF SHIFT REVIEW', m+10, y+20); y+=30;
 
-  ctx.strokeRect(m,y,cw/2,26); ctx.strokeRect(m+cw/2,y,cw/2,26);
-  ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
-  ctx.fillText('Target achieved?', m+6, y+17);
-  drawCheck(m+120,y+7,!!cArr[footerChk],'Yes'); drawCheck(m+175,y+7,!!cArr[footerChk+1],'No');
-  ctx.fillText('Incident / Lessons?', m+cw/2+6, y+17);
-  drawCheck(m+cw/2+130,y+7,!!cArr[footerChk+2],'Yes'); drawCheck(m+cw/2+185,y+7,!!cArr[footerChk+3],'No');
-  y+=26;
+  ctx.strokeRect(m,y,cw/2,34); ctx.strokeRect(m+cw/2,y,cw/2,34);
+  ctx.fillStyle='#000'; ctx.font='bold 13.5px Arial,sans-serif';
+  ctx.fillText('Achieved todays Target?', m+8, y+22);
+  drawCheck(m+195,y+9,!!cArr[footerChk],'Yes'); drawCheck(m+265,y+9,!!cArr[footerChk+1],'No');
+  ctx.fillText('Incident / Lessons Learnt?', m+cw/2+8, y+22);
+  drawCheck(m+cw/2+205,y+9,!!cArr[footerChk+2],'Yes'); drawCheck(m+cw/2+275,y+9,!!cArr[footerChk+3],'No');
+  y+=34;
 
-  box(m,y,cw,38,'Details of Incident / Lessons Learnt:',t[footerIdx+2]||'','#fff');
-  y+=38;
+  box(m,y,cw,54,'Details of Incident / Lessons Learnt:',t[footerIdx+2]||'','#fff');
+  y+=54;
 
-  ctx.strokeRect(m,y,cw/2,26); ctx.strokeRect(m+cw/2,y,cw/2,26);
-  ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
-  ctx.fillText('Reported to JOC?', m+6, y+17);
-  drawCheck(m+120,y+7,!!cArr[footerChk+4],'Yes'); drawCheck(m+175,y+7,!!cArr[footerChk+5],'No');
-  ctx.fillText('In JSA Sec 3?', m+cw/2+6, y+17);
-  drawCheck(m+cw/2+130,y+7,!!cArr[footerChk+6],'Yes'); drawCheck(m+cw/2+185,y+7,!!cArr[footerChk+7],'No');
-  y+=26;
+  ctx.strokeRect(m,y,cw/2,34); ctx.strokeRect(m+cw/2,y,cw/2,34);
+  ctx.fillStyle='#000'; ctx.font='bold 13.5px Arial,sans-serif';
+  ctx.fillText('Reported to JOC?', m+8, y+22);
+  drawCheck(m+195,y+9,!!cArr[footerChk+4],'Yes'); drawCheck(m+265,y+9,!!cArr[footerChk+5],'No');
+  ctx.fillText('Captured in Section 3 of JSA?', m+cw/2+8, y+22);
+  drawCheck(m+cw/2+215,y+9,!!cArr[footerChk+6],'Yes'); drawCheck(m+cw/2+285,y+9,!!cArr[footerChk+7],'No');
+  y+=34;
 
-  box(m,y,cw/2,26,'Supervisor Name:',t[footerIdx+3]||'','#fff');
-  box(m+cw/2,y,cw/2,26,'Position:',t[footerIdx+4]||'','#fff');
-  y+=26;
+  box(m,y,cw/2,34,'Task Supervisor Name:',t[footerIdx+3]||'','#fff');
+  box(m+cw/2,y,cw/2,34,'Position:',t[footerIdx+4]||'','#fff');
+  y+=34;
 
-  box(m,y,cw/2,64,'Signature:','','#fff');
-  box(m+cw/2,y,cw/2,64,'Date & Time:',t[footerIdx+5]||'','#fff');
+  box(m,y,cw/2,76,'Signature:','','#fff');
+  box(m+cw/2,y,cw/2,76,'Date & Time:',t[footerIdx+5]||'','#fff');
   if(g.boxSup){
     sigPromises.push(new Promise(function(res){
       var im=new Image();
-      im.onload=function(){ ctx.drawImage(im,m+90,y+6,cw/2-104,52); res(); };
+      im.onload=function(){ ctx.drawImage(im,m+105,y+8,cw/2-120,60); res(); };
       im.onerror=res; im.src=g.boxSup;
     }));
   }
+  y+=92;
+
+  ctx.fillStyle='#000'; ctx.font='italic bold 14px Arial,sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Please send the completed document to SHES Department for records', W/2, Math.min(H-16,y));
+  ctx.textAlign='left';
 
   return Promise.all(sigPromises).then(function(){ return c; });
 }
@@ -595,7 +702,7 @@ function canvasToPDFBlob(canvas){
         resolve(new Blob([concatBytes(bodyParts)],{type:'application/pdf'}));
       };
       reader.readAsArrayBuffer(jpgBlob);
-    },'image/jpeg',0.92);
+    },'image/jpeg',0.94);
   });
 }
 
