@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <title>Task Instruction Form - CTJV</title>
-<meta name="claude:search" content="A fillable CTJV Task Instruction Form for LNG site work with team signatures. Save to Log locks the form, View reopens it exactly, and Share sends it to WhatsApp as an image. Looks like an A4 safety paper form.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <style>
 :root{--bg:#cfcfcf;--ink:#000;--card:#fff;--line:#ddd;--mut:#666;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -113,7 +112,9 @@ input[type=checkbox]{accent-color:#0a2a5e}
   <col style="width:3.2%"><col style="width:20.8%"><col style="width:6.2%"><col style="width:6.2%"><col style="width:3.2%"><col style="width:5.4%"><col style="width:4.8%">
   <col style="width:3.2%"><col style="width:20.8%"><col style="width:6.2%"><col style="width:6.2%"><col style="width:3.2%"><col style="width:5.4%"><col style="width:4.8%">
 </colgroup>
-<tr><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th></tr></table>
+<thead><tr><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th></tr></thead>
+<tbody id="teamBody"></tbody>
+</table>
 <table><tr><td><b>Total Number of workers assigned to Task:</b> <input type="text" style="width:40%;display:inline-block"></td><td><b>Nearest Safe Muster Point:</b> <input type="text" style="width:48%;display:inline-block"></td></tr></table>
 <div class="bluebar">All team members who signed this TI are fully aware of Hazards &amp; Mitigations for this task</div>
 <div class="bar"><span>3. END OF SHIFT REVIEW</span><span></span></div>
@@ -142,16 +143,12 @@ input[type=checkbox]{accent-color:#0a2a5e}
 <div class="mb"><button style="background:#eee" onclick="clr()">Clear</button><button style="background:#b00020;color:#fff" onclick="closeSig()">Cancel</button><button style="background:#1a7a2e;color:#fff" onclick="okSig()">OK - Save</button></div></div></div>
 
 <div class="modal" id="shareModal"><div class="box"><h3 id="shareTitle">📤 Share / Export A4 PDF</h3>
-<p style="font-size:12px;color:#666;margin-top:4px">সব লেখা ও স্বাক্ষরসহ এক পাতার A4 PDF তৈরি ও শেয়ার করুন:</p>
+<p style="font-size:12px;color:#666;margin-top:4px">A4 PDF </p>
 <div class="shareGrid">
   <button class="s-pdf" onclick="optPDF()">Convert to A4 PDF</button>
   <button class="s-nat" onclick="optImageShare()">Share PDF File...</button>
   <button class="s-wa" onclick="optWhatsApp()">WhatsApp</button>
   <button class="s-mail" onclick="optEmail()">Email / Gmail</button>
-  <button class="s-fb" onclick="optFacebook()">Facebook</button>
-  <button class="s-msg" onclick="optMessenger()">Messenger</button>
-  <button class="s-doc" onclick="optWord()">Download Word</button>
-  <button class="s-dl" onclick="optHTML()">Download Form</button>
 </div>
 <div class="mb"><button style="background:#eee" onclick="closeShareModal()">Close</button></div></div></div>
 
@@ -180,16 +177,22 @@ function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style
 function readList(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):mem}catch(e){return mem}}
 function writeList(l){mem=l;try{localStorage.setItem(KEY,JSON.stringify(l));return true}catch(e){toast('Browser storage is blocked. Forms stay only while this page is open.');return false}}
 
-var team=document.getElementById('team');
-for(var r=0;r<7;r++){
-  var tr=document.createElement('tr'),h='';
-  for(var s=0;s<2;s++){
-    var n=s==0?r+1:r+8;
-    var m=defaultTeam[n-1]||['',''];
-    h+='<td>'+n+'</td><td><input type="text" value="'+escAttr(m[0])+'"></td><td><input type="text" value="'+escAttr(m[1])+'"></td><td><div class="sig-box" id="box'+n+'" onclick="openSig(\'box'+n+'\')">✍️ SIGN</div></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text"></td>';
+var teamBody=document.getElementById('teamBody');
+function buildTeamRows(){
+  if(teamBody.dataset.built==='1')return;
+  teamBody.innerHTML='';
+  for(var r=0;r<7;r++){
+    var tr=document.createElement('tr'),h='';
+    for(var s=0;s<2;s++){
+      var n=s==0?r+1:r+8;
+      var m=defaultTeam[n-1]||['',''];
+      h+='<td>'+n+'</td><td><input type="text" value="'+escAttr(m[0])+'"></td><td><input type="text" value="'+escAttr(m[1])+'"></td><td><div class="sig-box" id="box'+n+'" onclick="openSig(\'box'+n+'\')">✍️ SIGN</div></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text"></td>';
+    }
+    tr.innerHTML=h;teamBody.appendChild(tr);
   }
-  tr.innerHTML=h;team.appendChild(tr);
+  teamBody.dataset.built='1';
 }
+buildTeamRows();
 function tg(el){if(!locked)el.classList.toggle('on')}
 
 var zc=document.getElementById('zc'),ctx=zc.getContext('2d');
@@ -223,8 +226,8 @@ function restore(s){
   p.querySelectorAll('.sig-box').forEach(function(b){if(s.g&&s.g[b.id]){b.innerHTML='';var i=document.createElement('img');i.src=s.g[b.id];b.appendChild(i)}else b.innerHTML=b.id==='boxSup'?'✍️ CLICK TO SIGN':'✍️ SIGN'});
 }
 function resetDefaults(){
-  var rows=document.getElementById('team').querySelectorAll('tr');
-  for(var r=1;r<rows.length;r++){
+  var rows=teamBody.querySelectorAll('tr');
+  for(var r=0;r<rows.length;r++){
     var tds=rows[r].querySelectorAll('td');
     for(var s=0;s<2;s++){
       var baseIdx=s*7;
@@ -266,7 +269,6 @@ function delForm(id){
 }
 function newForm(){restore({t:[],c:[],l:[],g:{},jd:''});resetDefaults();setLock(false);cur=null;window.scrollTo({top:0,behavior:'smooth'})}
 
-/* Mobile A4 Fit & Zoom */
 function applyScale(s){
   var p=document.getElementById('page'), w=document.getElementById('wrap');
   _scale=Math.min(3, Math.max(0.35, s));
@@ -294,7 +296,6 @@ window.addEventListener('resize', fitA4);
   });
 })();
 
-/* Share Modal & Pure-JS A4 PDF Builder (No CDN required) */
 function openShareModal(f){
   _shareTarget=f||null;
   document.getElementById('shareTitle').textContent=f?('📤 Share Saved Form: '+(f.sup||'Form')):'📤 Share / Export A4 PDF';
@@ -326,7 +327,7 @@ function getCleanFilename(rec){
 function renderTIFToA4Canvas(rec){
   var r=getTargetRecord(rec);
   var d=r.d||{t:[],c:[],l:[],g:{},jd:''};
-  var t=d.t||[], cArr=d.c||[], lArr=d.l||[], g=d.g||{};
+  var t=d.t||[], lArr=d.l||[], g=d.g||{};
   var scale=2, W=1240, H=1754;
   var c=document.createElement('canvas');
   c.width=W*scale; c.height=H*scale;
@@ -429,7 +430,6 @@ function renderTIFToA4Canvas(rec){
     y+=rh;
   }
 
-  // LSR strip
   ctx.fillStyle='#d9d9d9'; ctx.fillRect(m,y,cw,22); ctx.strokeRect(m,y,cw,22);
   ctx.fillStyle='#000'; ctx.font='bold 11.5px Arial,sans-serif'; ctx.textAlign='center';
   ctx.fillText('Life Saving Rules', W/2, y+15); ctx.textAlign='left'; y+=22;
@@ -443,10 +443,9 @@ function renderTIFToA4Canvas(rec){
   }
   y+=40;
 
-  // Team table
   ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,24);
   ctx.fillStyle='#fff'; ctx.font='bold 12px Arial,sans-serif';
-  ctx.fillText('2. TEAM MEMBERS (CI / NS-NIE)', m+8, y+16); y+=24;
+  ctx.fillText('2. TEAM MEMBERS (1-14)', m+8, y+16); y+=24;
 
   var tCols=[40,245,76,122,42,58,64];
   var tHeaders=['SN','NAME','BADGE','SIGN','CI','NS/NIE','BUDDY'];
@@ -460,7 +459,7 @@ function renderTIFToA4Canvas(rec){
   y+=22;
 
   var sigPromises=[];
-  var tInputIdx=20; // offset in snap().t after form fields
+  var tInputIdx=20;
   for(var r=0;r<7;r++){
     var rh=44;
     for(var s=0;s<2;s++){
@@ -490,7 +489,6 @@ function renderTIFToA4Canvas(rec){
     y+=rh;
   }
 
-  // Review section
   y+=12;
   ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,24);
   ctx.fillStyle='#fff'; ctx.font='bold 12px Arial,sans-serif';
