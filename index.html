@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Task Instruction Form - CTJV</title>
+<meta name="claude:search" content="A fillable CTJV Task Instruction Form for LNG site work with team signatures. Save to Log locks the form, View reopens it exactly, and Share sends it to WhatsApp as an image. Looks like an A4 safety paper form.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <style>
 :root{--bg:#cfcfcf;--ink:#000;--card:#fff;--line:#ddd;--mut:#666;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -112,9 +113,7 @@ input[type=checkbox]{accent-color:#0a2a5e}
   <col style="width:3.2%"><col style="width:20.8%"><col style="width:6.2%"><col style="width:6.2%"><col style="width:3.2%"><col style="width:5.4%"><col style="width:4.8%">
   <col style="width:3.2%"><col style="width:20.8%"><col style="width:6.2%"><col style="width:6.2%"><col style="width:3.2%"><col style="width:5.4%"><col style="width:4.8%">
 </colgroup>
-<thead><tr><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th></tr></thead>
-<tbody id="teamBody"></tbody>
-</table>
+<tr><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th></tr></table>
 <table><tr><td><b>Total Number of workers assigned to Task:</b> <input type="text" style="width:40%;display:inline-block"></td><td><b>Nearest Safe Muster Point:</b> <input type="text" style="width:48%;display:inline-block"></td></tr></table>
 <div class="bluebar">All team members who signed this TI are fully aware of Hazards &amp; Mitigations for this task</div>
 <div class="bar"><span>3. END OF SHIFT REVIEW</span><span></span></div>
@@ -143,12 +142,16 @@ input[type=checkbox]{accent-color:#0a2a5e}
 <div class="mb"><button style="background:#eee" onclick="clr()">Clear</button><button style="background:#b00020;color:#fff" onclick="closeSig()">Cancel</button><button style="background:#1a7a2e;color:#fff" onclick="okSig()">OK - Save</button></div></div></div>
 
 <div class="modal" id="shareModal"><div class="box"><h3 id="shareTitle">📤 Share / Export A4 PDF</h3>
-<p style="font-size:12px;color:#666;margin-top:4px">A4 PDF </p>
+<p style="font-size:12px;color:#666;margin-top:4px">সব লেখা ও স্বাক্ষরসহ এক পাতার A4 PDF তৈরি ও শেয়ার করুন:</p>
 <div class="shareGrid">
   <button class="s-pdf" onclick="optPDF()">Convert to A4 PDF</button>
   <button class="s-nat" onclick="optImageShare()">Share PDF File...</button>
   <button class="s-wa" onclick="optWhatsApp()">WhatsApp</button>
   <button class="s-mail" onclick="optEmail()">Email / Gmail</button>
+  <button class="s-fb" onclick="optFacebook()">Facebook</button>
+  <button class="s-msg" onclick="optMessenger()">Messenger</button>
+  <button class="s-doc" onclick="optWord()">Download Word</button>
+  <button class="s-dl" onclick="optHTML()">Download Form</button>
 </div>
 <div class="mb"><button style="background:#eee" onclick="closeShareModal()">Close</button></div></div></div>
 
@@ -177,22 +180,16 @@ function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style
 function readList(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):mem}catch(e){return mem}}
 function writeList(l){mem=l;try{localStorage.setItem(KEY,JSON.stringify(l));return true}catch(e){toast('Browser storage is blocked. Forms stay only while this page is open.');return false}}
 
-var teamBody=document.getElementById('teamBody');
-function buildTeamRows(){
-  if(teamBody.dataset.built==='1')return;
-  teamBody.innerHTML='';
-  for(var r=0;r<7;r++){
-    var tr=document.createElement('tr'),h='';
-    for(var s=0;s<2;s++){
-      var n=s==0?r+1:r+8;
-      var m=defaultTeam[n-1]||['',''];
-      h+='<td>'+n+'</td><td><input type="text" value="'+escAttr(m[0])+'"></td><td><input type="text" value="'+escAttr(m[1])+'"></td><td><div class="sig-box" id="box'+n+'" onclick="openSig(\'box'+n+'\')">✍️ SIGN</div></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text"></td>';
-    }
-    tr.innerHTML=h;teamBody.appendChild(tr);
+var team=document.getElementById('team');
+for(var r=0;r<7;r++){
+  var tr=document.createElement('tr'),h='';
+  for(var s=0;s<2;s++){
+    var n=s==0?r+1:r+8;
+    var m=defaultTeam[n-1]||['',''];
+    h+='<td>'+n+'</td><td><input type="text" value="'+escAttr(m[0])+'"></td><td><input type="text" value="'+escAttr(m[1])+'"></td><td><div class="sig-box" id="box'+n+'" onclick="openSig(\'box'+n+'\')">✍️ SIGN</div></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text"></td>';
   }
-  teamBody.dataset.built='1';
+  tr.innerHTML=h;team.appendChild(tr);
 }
-buildTeamRows();
 function tg(el){if(!locked)el.classList.toggle('on')}
 
 var zc=document.getElementById('zc'),ctx=zc.getContext('2d');
@@ -226,8 +223,8 @@ function restore(s){
   p.querySelectorAll('.sig-box').forEach(function(b){if(s.g&&s.g[b.id]){b.innerHTML='';var i=document.createElement('img');i.src=s.g[b.id];b.appendChild(i)}else b.innerHTML=b.id==='boxSup'?'✍️ CLICK TO SIGN':'✍️ SIGN'});
 }
 function resetDefaults(){
-  var rows=teamBody.querySelectorAll('tr');
-  for(var r=0;r<rows.length;r++){
+  var rows=document.getElementById('team').querySelectorAll('tr');
+  for(var r=1;r<rows.length;r++){
     var tds=rows[r].querySelectorAll('td');
     for(var s=0;s<2;s++){
       var baseIdx=s*7;
@@ -269,6 +266,7 @@ function delForm(id){
 }
 function newForm(){restore({t:[],c:[],l:[],g:{},jd:''});resetDefaults();setLock(false);cur=null;window.scrollTo({top:0,behavior:'smooth'})}
 
+/* Mobile A4 Fit & Zoom */
 function applyScale(s){
   var p=document.getElementById('page'), w=document.getElementById('wrap');
   _scale=Math.min(3, Math.max(0.35, s));
@@ -296,6 +294,7 @@ window.addEventListener('resize', fitA4);
   });
 })();
 
+/* Share Modal & Pure-JS A4 PDF Builder (No CDN required) */
 function openShareModal(f){
   _shareTarget=f||null;
   document.getElementById('shareTitle').textContent=f?('📤 Share Saved Form: '+(f.sup||'Form')):'📤 Share / Export A4 PDF';
@@ -327,7 +326,7 @@ function getCleanFilename(rec){
 function renderTIFToA4Canvas(rec){
   var r=getTargetRecord(rec);
   var d=r.d||{t:[],c:[],l:[],g:{},jd:''};
-  var t=d.t||[], lArr=d.l||[], g=d.g||{};
+  var t=d.t||[], cArr=d.c||[], lArr=d.l||[], g=d.g||{};
   var scale=2, W=1240, H=1754;
   var c=document.createElement('canvas');
   c.width=W*scale; c.height=H*scale;
@@ -378,6 +377,15 @@ function renderTIFToA4Canvas(rec){
     while(s.length>1 && ctx.measureText(s+'…').width>maxW) s=s.slice(0,-1);
     return s+'…';
   }
+  function drawCheck(x,top,checked,label){
+    ctx.strokeStyle='#000'; ctx.lineWidth=1.2; ctx.strokeRect(x,top,12,12);
+    if(checked){
+      ctx.beginPath(); ctx.moveTo(x+2,top+6); ctx.lineTo(x+5,top+10); ctx.lineTo(x+10,top+2);
+      ctx.strokeStyle='#0a2a5e'; ctx.lineWidth=2; ctx.stroke();
+    }
+    ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
+    ctx.fillText(label, x+16, top+10.5);
+  }
 
   var q=cw/4;
   box(m,y,q,26,'Task Supervisor:',t[0],'#f2f2f2');
@@ -406,14 +414,14 @@ function renderTIFToA4Canvas(rec){
   y+=48;
 
   var qs=[
-    ['1.1','JSA steps covering task today','From: '+(t[12]||'')+'  To: '+(t[13]||'')],
-    ['1.2','Any parts not covered by JSA?','Remarks: '+(t[14]||'')],
-    ['1.3','Other activities affecting work?','Remarks: '+(t[15]||'')],
-    ['1.4','PPE available & good condition?','Remarks: '+(t[16]||'')],
-    ['1.5','JSA Section 3 (LMRA) updated?','Remarks: '+(t[17]||'')],
-    ['1.6','PTW Coordinator/Issuer informed?','Remarks: '+(t[18]||'')],
-    ['1.7','QUALITY Risk Areas','Preservation, Cleanliness, Tightness, Interface, Competency, Ask, Speak up'],
-    ['1.8','REACH OUT Moment',t[19]||'']
+    {no:'1.1',q:'JSA steps covering task today',ans:'From: '+(t[12]||'')+'  To: '+(t[13]||''),cIdx:-1,rIdx:-1},
+    {no:'1.2',q:'Any parts not covered by JSA?',ans:'',cIdx:0,rIdx:14},
+    {no:'1.3',q:'Other activities affecting work?',ans:'',cIdx:2,rIdx:15},
+    {no:'1.4',q:'PPE available & good condition?',ans:'',cIdx:4,rIdx:16},
+    {no:'1.5',q:'JSA Section 3 (LMRA) updated?',ans:'',cIdx:6,rIdx:17},
+    {no:'1.6',q:'PTW Coordinator/Issuer informed?',ans:'',cIdx:8,rIdx:18},
+    {no:'1.7',q:'QUALITY Risk Areas',ans:'Preservation, Cleanliness, Tightness, Interface, Competency, Ask, Speak up',cIdx:-1,rIdx:-1},
+    {no:'1.8',q:'REACH OUT Moment',ans:t[19]||'',cIdx:-1,rIdx:-1}
   ];
   var qCols=[54, 480, cw-534];
   ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,24);
@@ -421,15 +429,24 @@ function renderTIFToA4Canvas(rec){
   ctx.fillText('No',m+6,y+16); ctx.fillText('Question',m+60,y+16); ctx.fillText('Answer',m+540,y+16);
   ctx.strokeRect(m,y,cw,24); y+=24;
   for(var i=0;i<qs.length;i++){
-    var rh=24;
+    var rh=24, item=qs[i];
     ctx.strokeRect(m,y,qCols[0],rh); ctx.strokeRect(m+qCols[0],y,qCols[1],rh); ctx.strokeRect(m+qCols[0]+qCols[1],y,qCols[2],rh);
     ctx.fillStyle='#000'; ctx.font='11.5px Arial,sans-serif';
-    ctx.fillText(qs[i][0],m+8,y+16);
-    ctx.fillText(fit(qs[i][1],qCols[1]-10),m+qCols[0]+6,y+16);
-    ctx.fillText(fit(qs[i][2],qCols[2]-10),m+qCols[0]+qCols[1]+6,y+16);
+    ctx.fillText(item.no,m+8,y+16);
+    ctx.fillText(fit(item.q,qCols[1]-10),m+qCols[0]+6,y+16);
+    var ax=m+qCols[0]+qCols[1]+6;
+    if(item.cIdx>=0){
+      drawCheck(ax,y+6,!!cArr[item.cIdx],'Yes');
+      drawCheck(ax+52,y+6,!!cArr[item.cIdx+1],'No');
+      ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
+      ctx.fillText(fit('Remarks: '+(t[item.rIdx]||''),qCols[2]-118), ax+104, y+16);
+    } else {
+      ctx.fillText(fit(item.ans,qCols[2]-10),ax,y+16);
+    }
     y+=rh;
   }
 
+  // LSR strip
   ctx.fillStyle='#d9d9d9'; ctx.fillRect(m,y,cw,22); ctx.strokeRect(m,y,cw,22);
   ctx.fillStyle='#000'; ctx.font='bold 11.5px Arial,sans-serif'; ctx.textAlign='center';
   ctx.fillText('Life Saving Rules', W/2, y+15); ctx.textAlign='left'; y+=22;
@@ -443,9 +460,10 @@ function renderTIFToA4Canvas(rec){
   }
   y+=40;
 
+  // Team table
   ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,24);
   ctx.fillStyle='#fff'; ctx.font='bold 12px Arial,sans-serif';
-  ctx.fillText('2. TEAM MEMBERS (1-14)', m+8, y+16); y+=24;
+  ctx.fillText('2. TEAM MEMBERS (CI / NS-NIE)', m+8, y+16); y+=24;
 
   var tCols=[40,245,76,122,42,58,64];
   var tHeaders=['SN','NAME','BADGE','SIGN','CI','NS/NIE','BUDDY'];
@@ -460,14 +478,17 @@ function renderTIFToA4Canvas(rec){
 
   var sigPromises=[];
   var tInputIdx=20;
-  for(var r=0;r<7;r++){
+  var cInputIdx=10;
+  for(var rRow=0;rRow<7;rRow++){
     var rh=44;
     for(var s=0;s<2;s++){
-      var n=(s==0?r+1:r+8);
+      var n=(s==0?rRow+1:rRow+8);
       var sx=m+s*sideW, tx=sx;
       var nameVal=t[tInputIdx+(n-1)*3]||'';
       var badgeVal=t[tInputIdx+(n-1)*3+1]||'';
       var buddyVal=t[tInputIdx+(n-1)*3+2]||'';
+      var ciChecked=!!cArr[cInputIdx+(n-1)*2];
+      var nsChecked=!!cArr[cInputIdx+(n-1)*2+1];
       var cells=[String(n), nameVal, badgeVal, '', '', '', buddyVal];
       for(var k=0;k<7;k++){
         ctx.strokeRect(tx,y,tCols[k],rh);
@@ -480,6 +501,10 @@ function renderTIFToA4Canvas(rec){
               im.onerror=res; im.src=src;
             }));
           })(g['box'+n],tx,y,tCols[k],rh);
+        } else if(k===4){
+          drawCheck(tx+Math.floor((tCols[k]-12)/2), y+16, ciChecked, '');
+        } else if(k===5){
+          drawCheck(tx+Math.floor((tCols[k]-12)/2), y+16, nsChecked, '');
         } else if(k!==3){
           ctx.fillText(fit(cells[k],tCols[k]-6),tx+3,y+26);
         }
@@ -489,15 +514,47 @@ function renderTIFToA4Canvas(rec){
     y+=rh;
   }
 
-  y+=12;
+  var footerIdx=tInputIdx+14*3;
+  var footerChk=cInputIdx+14*2;
+  y+=8;
+  box(m,y,cw/2,26,'Total workers:',t[footerIdx]||'','#fff');
+  box(m+cw/2,y,cw/2,26,'Muster Point:',t[footerIdx+1]||'','#fff');
+  y+=34;
+
+  // Review section
   ctx.fillStyle='#0a2a5e'; ctx.fillRect(m,y,cw,24);
   ctx.fillStyle='#fff'; ctx.font='bold 12px Arial,sans-serif';
   ctx.fillText('3. END OF SHIFT REVIEW', m+8, y+16); y+=24;
-  box(m,y,cw,64,'Supervisor: '+(r.sup||''),'Date: '+(r.date||'')+'   Location: '+(r.loc||''));
+
+  ctx.strokeRect(m,y,cw/2,26); ctx.strokeRect(m+cw/2,y,cw/2,26);
+  ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
+  ctx.fillText('Target achieved?', m+6, y+17);
+  drawCheck(m+120,y+7,!!cArr[footerChk],'Yes'); drawCheck(m+175,y+7,!!cArr[footerChk+1],'No');
+  ctx.fillText('Incident / Lessons?', m+cw/2+6, y+17);
+  drawCheck(m+cw/2+130,y+7,!!cArr[footerChk+2],'Yes'); drawCheck(m+cw/2+185,y+7,!!cArr[footerChk+3],'No');
+  y+=26;
+
+  box(m,y,cw,38,'Details of Incident / Lessons Learnt:',t[footerIdx+2]||'','#fff');
+  y+=38;
+
+  ctx.strokeRect(m,y,cw/2,26); ctx.strokeRect(m+cw/2,y,cw/2,26);
+  ctx.fillStyle='#000'; ctx.font='11px Arial,sans-serif';
+  ctx.fillText('Reported to JOC?', m+6, y+17);
+  drawCheck(m+120,y+7,!!cArr[footerChk+4],'Yes'); drawCheck(m+175,y+7,!!cArr[footerChk+5],'No');
+  ctx.fillText('In JSA Sec 3?', m+cw/2+6, y+17);
+  drawCheck(m+cw/2+130,y+7,!!cArr[footerChk+6],'Yes'); drawCheck(m+cw/2+185,y+7,!!cArr[footerChk+7],'No');
+  y+=26;
+
+  box(m,y,cw/2,26,'Supervisor Name:',t[footerIdx+3]||'','#fff');
+  box(m+cw/2,y,cw/2,26,'Position:',t[footerIdx+4]||'','#fff');
+  y+=26;
+
+  box(m,y,cw/2,64,'Signature:','','#fff');
+  box(m+cw/2,y,cw/2,64,'Date & Time:',t[footerIdx+5]||'','#fff');
   if(g.boxSup){
     sigPromises.push(new Promise(function(res){
       var im=new Image();
-      im.onload=function(){ ctx.drawImage(im,m+cw-210,y+6,195,50); res(); };
+      im.onload=function(){ ctx.drawImage(im,m+90,y+6,cw/2-104,52); res(); };
       im.onerror=res; im.src=g.boxSup;
     }));
   }
